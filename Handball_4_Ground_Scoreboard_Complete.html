@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SGFI U-17 GIRLS HANDBALL NATIONAL TOURNAMENT</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    min-height:100vh;
+    background:#000 none center center / cover fixed no-repeat;
+    color:white;
+    font-family:Arial,Helvetica,sans-serif;
+    text-align:center;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.68);
+    z-index:-1;
+}
+
+.container{
+    width:100%;
+    max-width:1500px;
+    margin:auto;
+    padding:12px 18px 30px;
+}
+
+.header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:18px;
+    padding:10px 15px;
+    margin-bottom:12px;
+    border:2px solid rgba(255,255,255,.35);
+    border-radius:18px;
+    background:rgba(0,0,0,.72);
+    box-shadow:0 5px 25px rgba(0,0,0,.55);
+}
+
+.logo{
+    width:125px;
+    height:125px;
+    object-fit:contain;
+    background:rgba(255,255,255,.96);
+    border-radius:12px;
+    padding:6px;
+}
+
+.header-center{
+    flex:1;
+}
+
+h1{
+    font-size:34px;
+    line-height:1.15;
+    margin:5px 0;
+    text-shadow:0 3px 10px #000;
+}
+
+.subtitle{
+    font-size:21px;
+    font-weight:bold;
+    color:#ffd400;
+    margin-top:8px;
+}
+
+.ground-box{
+    border:3px solid rgba(255,255,255,.5);
+    border-radius:18px;
+    margin:20px auto;
+    padding:14px;
+    max-width:1450px;
+    background:rgba(0,0,0,.72);
+    box-shadow:0 6px 25px rgba(0,0,0,.55);
+}
+
+.ground-title{
+    font-size:30px;
+    font-weight:bold;
+    margin-bottom:12px;
+}
+
+.ground1-title{color:#00aaff}
+.ground2-title{color:#00ff66}
+.ground3-title{color:#ff9900}
+.ground4-title{color:#ff66cc}
+/* Public TV viewer: show one ground at a time */
+.viewer-mode #livePresence,.viewer-mode .admin-btn,.viewer-mode .admin-status{display:none!important}
+.viewer-mode .ground-box{display:none;max-width:100%;min-height:70vh;flex-direction:column;justify-content:center}
+.viewer-mode #groundBox1{display:flex}
+.viewer-mode .container{max-width:100%;padding:10px}
+.viewer-mode .header{margin-bottom:8px}
+.viewer-mode .footer{display:none}
+
+.admin-status{
+    font-size:17px;
+    color:#ffd400;
+    margin:8px;
+}
+
+.scoreboard{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    margin-top:12px;
+}
+
+.team{
+    width:36%;
+}
+
+.team-name{
+    font-size:38px;
+    font-weight:bold;
+    margin-bottom:8px;
+    border:3px solid white;
+    border-radius:12px;
+    padding:10px;
+    min-height:70px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:rgba(10,10,10,.9);
+    word-break:break-word;
+}
+
+.score{
+    font-size:120px;
+    line-height:1;
+    color:#ff2020;
+    font-weight:bold;
+    text-shadow:0 4px 12px #000;
+}
+
+.timer-box{
+    min-width:190px;
+}
+
+.timer{
+    font-size:88px;
+    color:#ffe600;
+    font-weight:bold;
+    line-height:1;
+    text-shadow:0 4px 12px #000;
+}
+
+button{
+    padding:11px 18px;
+    font-size:17px;
+    font-weight:bold;
+    margin:4px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:active{transform:scale(.96)}
+.timer-action-btn{font-size:23px;padding:16px 30px;min-width:125px;border-radius:10px}
+@media(max-width:600px){.timer-action-btn{font-size:18px;padding:13px 17px;min-width:88px}}
+.green{background:#0a9f36;color:white}
+.red{background:#e00000;color:white}
+.blue{background:#006eff;color:white}
+.orange{background:#ff9500;color:black}
+.gray{background:#555;color:white}
+.admin-btn{background:white;color:#000}
+
+.control{display:none}
+
+.team-settings{
+    display:none;
+    margin-top:18px;
+    padding:18px;
+    border:2px solid #555;
+    border-radius:12px;
+    background:rgba(0,0,0,.65);
+}
+
+.settings-title{
+    font-size:18px;
+    margin:8px;
+    color:#ffe600;
+    font-weight:bold;
+}
+
+.team-input,.time-input{
+    padding:11px;
+    margin:4px;
+    font-size:17px;
+    border-radius:7px;
+    border:none;
+    text-align:center;
+}
+
+.team-input{width:270px}
+.time-input{width:170px}
+
+.save-names{
+    background:#00aaff;
+    color:white;
+}
+
+.fullscreen-btn{
+    background:#8e44ad;
+    color:white;
+    margin-top:10px;
+}
+
+.footer{
+    margin-top:12px;
+    font-size:13px;
+    color:#ddd;
+}
+
+@media(max-width:700px){
+    .container{padding:7px 6px 20px}
+    .header{gap:5px;padding:7px;border-radius:12px}
+    .logo{width:70px;height:70px;padding:3px}
+    h1{font-size:17px}
+    .subtitle{font-size:12px;margin-top:3px}
+    .ground-box{margin:10px auto;padding:8px;border-radius:12px}
+    .ground-title{font-size:23px}
+    .scoreboard{gap:3px}
+    .team{width:37%}
+    .team-name{font-size:18px;min-height:50px;padding:6px;border-width:2px}
+    .score{font-size:68px}
+    .timer-box{min-width:85px}
+    .timer{font-size:43px}
+    button{font-size:14px;padding:9px 10px;margin:3px}
+    .team-input,.time-input{width:90%;max-width:280px}
+}
+</style>
+</head>
+
+<body>
+<div id="livePresence" style="position:relative;text-align:center;background:#151515;color:#fff;padding:12px;font-size:17px;font-weight:bold;border-bottom:2px solid #ffd000">🟢 LIVE VIEWERS: <span id="viewerCount">0</span> &nbsp; | &nbsp; 🔐 ADMIN ONLINE: <span id="adminCount">0</span></div>
+<div class="container">
+
+<header class="header">
+    <!-- LEFT: SGFI LOGO -->
+    <img class="logo" src="" alt="SGFI Logo">
+
+    <div class="header-center">
+        <h1>SGFI U-17 GIRLS HANDBALL NATIONAL TOURNAMENT</h1>
+        <div class="subtitle">AT - GIR-SOMNATH (GIR-SOMNATH)</div>
+    </div>
+
+    <!-- RIGHT: SPORTS AUTHORITY OF GUJARAT -->
+    <img class="logo" src="" alt="Sports Authority of Gujarat">
+</header>
+
+<!-- ================= GROUND 1 ================= -->
+<div class="ground-box" id="groundBox1">
+    <div class="ground-title ground1-title">GROUND 1</div>
+
+    <button class="admin-btn" onclick="openAdmin(1)">ADMIN</button>
+    <div id="adminStatus1" class="admin-status">Viewing Mode</div>
+
+    <div class="scoreboard">
+        <div class="team">
+            <div class="team-name" id="teamAName1">AMDAVAD CITY</div>
+            <div class="score" id="scoreA1">0</div>
+            <div class="control" id="scoreControlA1">
+                <button class="green" onclick="changeScore(1,'A',1)">+1</button>
+                <button class="red" onclick="changeScore(1,'A',-1)">-1</button>
+            </div>
+        </div>
+
+        <div class="timer-box">
+            <div class="timer" id="timer1">00:00</div>
+            <div class="control" id="timerControl1">
+                <button class="blue timer-action-btn" onclick="startTimer(1)">START</button>
+                <button class="orange timer-action-btn" onclick="stopTimer(1)">STOP</button>
+            </div>
+        </div>
+
+        <div class="team">
+            <div class="team-name" id="teamBName1">KHEDA</div>
+            <div class="score" id="scoreB1">0</div>
+            <div class="control" id="scoreControlB1">
+                <button class="green" onclick="changeScore(1,'B',1)">+1</button>
+                <button class="red" onclick="changeScore(1,'B',-1)">-1</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="control" id="resetControl1" style="display:none;text-align:center;margin:22px 12px 12px;padding-top:12px;border-top:1px solid #555"><button class="gray" style="background:#802525;color:white;border:2px solid #ff9b9b;padding:12px 20px" onclick="resetTimer(1)">RESET MATCH (TIME + SCORE)</button></div>
+
+    <div class="team-settings" id="teamSettings1">
+        <div class="settings-title">TEAM A NAME</div>
+        <input id="teamAInput1" class="team-input" placeholder="TEAM A NAME">
+
+        <div class="settings-title">TEAM B NAME</div>
+        <input id="teamBInput1" class="team-input" placeholder="TEAM B NAME">
+
+        <div class="settings-title">MATCH TIME (MINUTES)</div>
+        <input id="matchTimeInput1" class="time-input" type="number" min="1" value="20">
+
+        <br>
+        <button class="save-names" onclick="saveSettings(1)">SAVE TEAM NAMES & TIME</button>
+    </div>
+</div>
+
+<!-- ================= GROUND 2 ================= -->
+<div class="ground-box" id="groundBox2">
+    <div class="ground-title ground2-title">GROUND 2</div>
+
+    <button class="admin-btn" onclick="openAdmin(2)">ADMIN</button>
+    <div id="adminStatus2" class="admin-status">Viewing Mode</div>
+
+    <div class="scoreboard">
+        <div class="team">
+            <div class="team-name" id="teamAName2">TEAM A</div>
+            <div class="score" id="scoreA2">0</div>
+            <div class="control" id="scoreControlA2">
+                <button class="green" onclick="changeScore(2,'A',1)">+1</button>
+                <button class="red" onclick="changeScore(2,'A',-1)">-1</button>
+            </div>
+        </div>
+
+        <div class="timer-box">
+            <div class="timer" id="timer2">00:00</div>
+            <div class="control" id="timerControl2">
+                <button class="blue timer-action-btn" onclick="startTimer(2)">START</button>
+                <button class="orange timer-action-btn" onclick="stopTimer(2)">STOP</button>
+            </div>
+        </div>
+
+        <div class="team">
+            <div class="team-name" id="teamBName2">TEAM B</div>
+            <div class="score" id="scoreB2">0</div>
+            <div class="control" id="scoreControlB2">
+                <button class="green" onclick="changeScore(2,'B',1)">+1</button>
+                <button class="red" onclick="changeScore(2,'B',-1)">-1</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="control" id="resetControl2" style="display:none;text-align:center;margin:22px 12px 12px;padding-top:12px;border-top:1px solid #555"><button class="gray" style="background:#802525;color:white;border:2px solid #ff9b9b;padding:12px 20px" onclick="resetTimer(2)">RESET MATCH (TIME + SCORE)</button></div>
+
+    <div class="team-settings" id="teamSettings2">
+        <div class="settings-title">TEAM A NAME</div>
+        <input id="teamAInput2" class="team-input" placeholder="TEAM A NAME">
+
+        <div class="settings-title">TEAM B NAME</div>
+        <input id="teamBInput2" class="team-input" placeholder="TEAM B NAME">
+
+        <div class="settings-title">MATCH TIME (MINUTES)</div>
+        <input id="matchTimeInput2" class="time-input" type="number" min="1" value="20">
+
+        <br>
+        <button class="save-names" onclick="saveSettings(2)">SAVE TEAM NAMES & TIME</button>
+    </div>
+</div>
+
+<!-- ================= GROUND 3 ================= -->
+<div class="ground-box" id="groundBox3">
+    <div class="ground-title ground3-title">GROUND 3</div>
+
+    <button class="admin-btn" onclick="openAdmin(3)">ADMIN</button>
+    <div id="adminStatus3" class="admin-status">Viewing Mode</div>
+
+    <div class="scoreboard">
+        <div class="team">
+            <div class="team-name" id="teamAName3">TEAM A</div>
+            <div class="score" id="scoreA3">0</div>
+            <div class="control" id="scoreControlA3">
+                <button class="green" onclick="changeScore(3,'A',1)">+1</button>
+                <button class="red" onclick="changeScore(3,'A',-1)">-1</button>
+            </div>
+        </div>
+
+        <div class="timer-box">
+            <div class="timer" id="timer3">00:00</div>
+            <div class="control" id="timerControl3">
+                <button class="blue timer-action-btn" onclick="startTimer(3)">START</button>
+                <button class="orange timer-action-btn" onclick="stopTimer(3)">STOP</button>
+            </div>
+        </div>
+
+        <div class="team">
+            <div class="team-name" id="teamBName3">TEAM B</div>
+            <div class="score" id="scoreB3">0</div>
+            <div class="control" id="scoreControlB3">
+                <button class="green" onclick="changeScore(3,'B',1)">+1</button>
+                <button class="red" onclick="changeScore(3,'B',-1)">-1</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="control" id="resetControl3" style="display:none;text-align:center;margin:22px 12px 12px;padding-top:12px;border-top:1px solid #555"><button class="gray" style="background:#802525;color:white;border:2px solid #ff9b9b;padding:12px 20px" onclick="resetTimer(3)">RESET MATCH (TIME + SCORE)</button></div>
+
+    <div class="team-settings" id="teamSettings3">
+        <div class="settings-title">TEAM A NAME</div>
+        <input id="teamAInput3" class="team-input" placeholder="TEAM A NAME">
+        <div class="settings-title">TEAM B NAME</div>
+        <input id="teamBInput3" class="team-input" placeholder="TEAM B NAME">
+        <div class="settings-title">MATCH TIME (MINUTES)</div>
+        <input id="matchTimeInput3" class="time-input" type="number" min="1" value="20">
+
+        <br>
+        <button class="save-names" onclick="saveSettings(3)">SAVE TEAM NAMES & TIME</button>
+    </div>
+</div>
+
+<!-- ================= GROUND 4 ================= -->
+<div class="ground-box" id="groundBox4">
+    <div class="ground-title ground4-title">GROUND 4</div>
+
+    <button class="admin-btn" onclick="openAdmin(4)">ADMIN</button>
+    <div id="adminStatus4" class="admin-status">Viewing Mode</div>
+
+    <div class="scoreboard">
+        <div class="team">
+            <div class="team-name" id="teamAName4">TEAM A</div>
+            <div class="score" id="scoreA4">0</div>
+            <div class="control" id="scoreControlA4">
+                <button class="green" onclick="changeScore(4,'A',1)">+1</button>
+                <button class="red" onclick="changeScore(4,'A',-1)">-1</button>
+            </div>
+        </div>
+
+        <div class="timer-box">
+            <div class="timer" id="timer4">00:00</div>
+            <div class="control" id="timerControl4">
+                <button class="blue timer-action-btn" onclick="startTimer(4)">START</button>
+                <button class="orange timer-action-btn" onclick="stopTimer(4)">STOP</button>
+            </div>
+        </div>
+
+        <div class="team">
+            <div class="team-name" id="teamBName4">TEAM B</div>
+            <div class="score" id="scoreB4">0</div>
+            <div class="control" id="scoreControlB4">
+                <button class="green" onclick="changeScore(4,'B',1)">+1</button>
+                <button class="red" onclick="changeScore(4,'B',-1)">-1</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="control" id="resetControl4" style="display:none;text-align:center;margin:22px 12px 12px;padding-top:12px;border-top:1px solid #555"><button class="gray" style="background:#802525;color:white;border:2px solid #ff9b9b;padding:12px 20px" onclick="resetTimer(4)">RESET MATCH (TIME + SCORE)</button></div>
+
+    <div class="team-settings" id="teamSettings4">
+        <div class="settings-title">TEAM A NAME</div>
+        <input id="teamAInput4" class="team-input" placeholder="TEAM A NAME">
+
+        <div class="settings-title">TEAM B NAME</div>
+        <input id="teamBInput4" class="team-input" placeholder="TEAM B NAME">
+
+        <div class="settings-title">MATCH TIME (MINUTES)</div>
+        <input id="matchTimeInput4" class="time-input" type="number" min="1" value="20">
+
+        <br>
+        <button class="save-names" onclick="saveSettings(4)">SAVE TEAM NAMES & TIME</button>
+    </div>
+</div>
+
+<div class="footer">SGFI U-17 GIRLS HANDBALL NATIONAL TOURNAMENT • Live Scoreboard</div>
+
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import {
+    getDatabase, ref, set, onValue, push, remove, onDisconnect, update, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+const firebaseConfig = {
+    databaseURL: "https://scoreboard-app-2faa3-default-rtdb.firebaseio.com"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+// Realtime Database presence: each open browser connection is one session.
+const presenceRef = ref(db,"presence");
+const connectedRef = ref(db,".info/connected");
+let myPresence = null;
+let connectedPresence = false;
+let presenceGeneration = 0;
+function presenceError(err){
+ console.warn("Firebase presence:",err);
+ $("viewerCount").textContent="N/A";
+ $("adminCount").textContent="N/A";
+ $("livePresence").title="Firebase presence access failed: "+err.message;
+}
+onValue(connectedRef, async snap => {
+ const generation=++presenceGeneration;
+ if(snap.val()!==true){ connectedPresence=false; return; }
+ try {
+   const session=push(presenceRef);
+   await onDisconnect(session).remove();
+   if(generation!==presenceGeneration) return;
+   myPresence=session;
+   await set(session,{admin:ground[1].isAdmin||ground[2].isAdmin||ground[3].isAdmin||ground[4].isAdmin,joinedAt:serverTimestamp()});
+   connectedPresence=true;
+ } catch(err){connectedPresence=false;presenceError(err);}
+},presenceError);
+onValue(presenceRef,snap=>{
+ const sessions=Object.values(snap.val()||{});
+ $("viewerCount").textContent=sessions.length;
+ $("adminCount").textContent=sessions.filter(x=>x&&x.admin===true).length;
+},presenceError);
+async function syncAdminPresence(){
+ if(!connectedPresence||!myPresence)return;
+ try {await update(myPresence,{admin:ground[1].isAdmin||ground[2].isAdmin||ground[3].isAdmin||ground[4].isAdmin});}
+ catch(err){presenceError(err);}
+}
+
+const ground = {
+    1: {
+        pin:"1516", scoreA:0, scoreB:0, matchMinutes:20,
+        totalSeconds:0, timerRunning:false, timerStartAt:null, isAdmin:false
+    },
+    2: {
+        pin:"4411", scoreA:0, scoreB:0, matchMinutes:20,
+        totalSeconds:0, timerRunning:false, timerStartAt:null, isAdmin:false
+    },
+    3: {
+        pin:"3333", scoreA:0, scoreB:0, matchMinutes:20,
+        totalSeconds:0, timerRunning:false, timerStartAt:null, isAdmin:false
+    },
+    4: {
+        pin:"4444", scoreA:0, scoreB:0, matchMinutes:20,
+        totalSeconds:0, timerRunning:false, timerStartAt:null, isAdmin:false
+    }
+};
+
+// One Admin URL (?admin=1); the normal URL is the public rotating viewer.
+const isAdminPage = new URLSearchParams(window.location.search).get("admin") === "1";
+let viewerGround = 1;
+if (!isAdminPage) {
+    document.body.classList.add("viewer-mode");
+}
+function showViewerGround(g) {
+    if (isAdminPage) return;
+    viewerGround = g;
+    document.querySelectorAll(".ground-box").forEach(box => box.style.display = "none");
+    const active = $("groundBox" + g);
+    if (active) active.style.display = "flex";
+}
+if (!isAdminPage) {
+    showViewerGround(1);
+    setInterval(() => showViewerGround(viewerGround % 4 + 1), 5000);
+}
+
+function $(id){ return document.getElementById(id); }
+
+window.openAdmin = function(g){
+    if(ground[g].isAdmin){ logoutAdmin(g); return; }
+
+    const pin = prompt("Enter Ground " + g + " Admin PIN");
+    if(pin !== ground[g].pin){ alert("Wrong PIN!"); return; }
+
+    ground[g].isAdmin = true;
+    syncAdminPresence();
+    $("adminStatus"+g).innerText = "GROUND " + g + " ADMIN MODE ON";
+    $("adminStatus"+g).style.color = "lightgreen";
+
+    $("scoreControlA"+g).style.display = "block";
+    $("scoreControlB"+g).style.display = "block";
+    $("timerControl"+g).style.display = "block";
+    $("resetControl"+g).style.display = "block";
+    $("teamSettings"+g).style.display = "block";
+
+    $("teamAInput"+g).value = $("teamAName"+g).innerText;
+    $("teamBInput"+g).value = $("teamBName"+g).innerText;
+    $("matchTimeInput"+g).value = ground[g].matchMinutes;
+
+    document.querySelectorAll(".ground-box")[g-1]
+        .querySelector(".admin-btn").innerText = "EXIT ADMIN";
+};
+
+function logoutAdmin(g){
+    ground[g].isAdmin = false;
+    syncAdminPresence();
+    $("adminStatus"+g).innerText = "Viewing Mode";
+    $("adminStatus"+g).style.color = "yellow";
+    $("scoreControlA"+g).style.display = "none";
+    $("scoreControlB"+g).style.display = "none";
+    $("timerControl"+g).style.display = "none";
+    $("resetControl"+g).style.display = "none";
+    $("teamSettings"+g).style.display = "none";
+
+    document.querySelectorAll(".ground-box")[g-1]
+        .querySelector(".admin-btn").innerText = "ADMIN";
+}
+
+function loadGround(g){
+    onValue(ref(db,"ground"+g),(snapshot)=>{
+        const data = snapshot.val();
+        if(!data) return;
+
+        if(data.score){
+            ground[g].scoreA = Number(data.score.A || 0);
+            ground[g].scoreB = Number(data.score.B || 0);
+        }
+
+        if(data.timer){
+            ground[g].matchMinutes = Number(data.timer.matchMinutes ?? 20);
+            ground[g].totalSeconds = Number(data.timer.time ?? 0);
+            ground[g].timerRunning = data.timer.running === true;
+            ground[g].timerStartAt = data.timer.startAt || null;
+        }
+
+        if(data.teams){
+            if(data.teams.A) $("teamAName"+g).innerText = data.teams.A;
+            if(data.teams.B) $("teamBName"+g).innerText = data.teams.B;
+        }
+
+        $("scoreA"+g).innerText = ground[g].scoreA;
+        $("scoreB"+g).innerText = ground[g].scoreB;
+        updateTimerDisplay(g);
+    });
+}
+
+loadGround(1);
+loadGround(2);
+loadGround(3);
+loadGround(4);
+
+window.saveSettings = function(g){
+    if(!ground[g].isAdmin){ alert("Admin PIN required!"); return; }
+
+    const teamA = $("teamAInput"+g).value.trim();
+    const teamB = $("teamBInput"+g).value.trim();
+    const minutes = Number($("matchTimeInput"+g).value);
+
+    if(!teamA){ alert("Enter Team A Name"); return; }
+    if(!teamB){ alert("Enter Team B Name"); return; }
+    if(!minutes || minutes < 1){ alert("Enter Match Time in minutes"); return; }
+
+    ground[g].matchMinutes = minutes;
+    ground[g].totalSeconds = 0;
+    ground[g].timerRunning = false;
+    ground[g].timerStartAt = null;
+
+    $("teamAName"+g).innerText = teamA;
+    $("teamBName"+g).innerText = teamB;
+    updateTimerDisplay(g);
+
+    Promise.all([
+        set(ref(db,"ground"+g+"/teams"),{A:teamA,B:teamB}),
+        set(ref(db,"ground"+g+"/timer"),{
+            time:0, running:false, startAt:null, matchMinutes:minutes
+        })
+    ]).then(()=>{
+        alert("Ground "+g+" Team Names & Time Saved");
+    }).catch(err=>alert("Save error: "+err.message));
+};
+
+window.changeScore = function(g,team,value){
+    if(!ground[g].isAdmin){ alert("Admin PIN required!"); return; }
+
+    if(team==="A") ground[g].scoreA = Math.max(0,ground[g].scoreA+value);
+    if(team==="B") ground[g].scoreB = Math.max(0,ground[g].scoreB+value);
+
+    $("scoreA"+g).innerText = ground[g].scoreA;
+    $("scoreB"+g).innerText = ground[g].scoreB;
+
+    set(ref(db,"ground"+g+"/score"),{
+        A:ground[g].scoreA, B:ground[g].scoreB
+    }).catch(err=>alert("Score save error: "+err.message));
+};
+
+function getCurrentElapsed(g){
+ let elapsed = ground[g].totalSeconds;
+ if(ground[g].timerRunning && ground[g].timerStartAt){
+   elapsed += Math.max(0,Math.floor((Date.now()-ground[g].timerStartAt)/1000));
+ }
+ return Math.max(0,elapsed);
+}
+
+window.startTimer = function(g){
+ if(!ground[g].isAdmin){ alert("Admin PIN required!"); return; }
+ if(ground[g].timerRunning) return;
+ ground[g].timerStartAt = Date.now();
+ ground[g].timerRunning = true;
+ set(ref(db,"ground"+g+"/timer"),{
+   time:ground[g].totalSeconds, running:true,
+   startAt:ground[g].timerStartAt, matchMinutes:ground[g].matchMinutes
+ }).catch(err=>alert("Timer start error: "+err.message));
+};
+
+window.stopTimer = function(g){
+ if(!ground[g].isAdmin){ alert("Admin PIN required!"); return; }
+ if(!ground[g].timerRunning) return;
+ const elapsed=getCurrentElapsed(g);
+ ground[g].totalSeconds=elapsed;
+ ground[g].timerRunning=false;
+ ground[g].timerStartAt=null;
+ set(ref(db,"ground"+g+"/timer"),{
+   time:elapsed, running:false, startAt:null,
+   matchMinutes:ground[g].matchMinutes
+ }).catch(err=>alert("Timer stop error: "+err.message));
+};
+
+window.resetTimer = async function(g){
+  if(!ground[g].isAdmin){alert("Admin PIN required!");return;}
+  if(!confirm("RESET GROUND "+g+" MATCH?\nBoth team scores will become 0 and the timer will return to 00:00. This cannot be undone."))return;
+  const resetButton=$("resetControl"+g).querySelector("button");
+  resetButton.disabled=true;
+  try {
+    // Atomic multi-location write ensures both scores and timer reset together.
+    await update(ref(db,"ground"+g),{
+      "score/A":0,"score/B":0,
+      "timer/time":0,"timer/running":false,"timer/startAt":null,
+      "timer/matchMinutes":ground[g].matchMinutes
+    });
+    ground[g].scoreA=0;ground[g].scoreB=0;
+    ground[g].totalSeconds=0;ground[g].timerRunning=false;ground[g].timerStartAt=null;
+    $("scoreA"+g).textContent="0";$("scoreB"+g).textContent="0";
+    updateTimerDisplay(g);
+  }catch(err){alert("Match reset error: "+err.message);}
+  finally{resetButton.disabled=false;}
+};
+
+function updateTimerDisplay(g){
+ const seconds=getCurrentElapsed(g);
+ const min=Math.floor(seconds/60);
+ const sec=seconds%60;
+ $("timer"+g).innerText=String(min).padStart(2,"0")+":"+String(sec).padStart(2,"0");
+}
+
+setInterval(()=>{
+    updateTimerDisplay(1);
+    updateTimerDisplay(2);
+    updateTimerDisplay(3);
+    updateTimerDisplay(4);
+},250);
+</script>
+</body>
+</html>

@@ -245,7 +245,19 @@ button:active{transform:scale(.96)}
 .viewer-mode .timer{font-size:clamp(70px,9vw,140px)}
 .viewer-mode .timer-box{min-width:clamp(130px,18vw,260px)}
 @media(max-width:700px){.viewer-mode .ground-box{min-height:calc(100vh - 120px);padding:8px}.viewer-mode .scoreboard{gap:4px}.viewer-mode .team-name{font-size:18px}.viewer-mode .score{font-size:62px}.viewer-mode .timer{font-size:40px}.viewer-mode .timer-box{min-width:75px}}
+/* PUBLIC VIEWER - ALL TEXT BOLD */
 
+body.viewer-mode,
+body.viewer-mode * {
+    font-weight: 900 !important;
+}
+
+body.viewer-mode .ground-title,
+body.viewer-mode .team-name,
+body.viewer-mode .score,
+body.viewer-mode .timer {
+    font-weight: 900 !important;
+}
 </style>
 </head>
 
